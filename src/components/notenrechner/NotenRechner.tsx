@@ -128,7 +128,7 @@ export default function NotenRechner() {
             </>
           ) : (
             <p className="text-[15px] leading-relaxed text-ink-2">
-              Trag links deine <strong className="font-semibold text-ink">Noten</strong> ein. Zählt eine Prüfung doppelt,
+              Trag deine <strong className="font-semibold text-ink">Noten</strong> in die Liste ein. Zählt eine Prüfung doppelt,
               setz ihr Gewicht auf 2.
             </p>
           )}
