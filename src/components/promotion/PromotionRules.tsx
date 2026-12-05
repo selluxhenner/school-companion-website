@@ -4,7 +4,7 @@
  */
 export default function PromotionRules() {
   const rows: Array<[string, string, string]> = [
-    ["Promotionsnote", "Ganze oder halbe Note. Ein Viertel wird aufgerundet: 3.75 → 4.0, 4.25 → 4.5", "Art. 14 MSV"],
+    ["Promotionsnote", "Ganze oder halbe Note. Ein Viertel wird aufgerundet: 3.75 → 4.0, 4.25 → 4.5", "Art. 14 MSV, VGer B 2012/89"],
     ["Saldo", "Σ (Note − 4), Abweichungen unter 4 zählen doppelt", "Art. 2"],
     ["Promoviert", "Saldo ≥ 0. Es gibt keine Höchstzahl ungenügender Noten", "Art. 2"],
     ["Probezeit", "Bis Saldo −1.0 kann die Konferenz provisorisch ins 2. Semester promovieren", "Art. 8bis Abs. 2 / Art. 6 Abs. 2"],

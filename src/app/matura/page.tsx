@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MaturaRechner from "@/components/matura/MaturaRechner";
 import MaturaRules from "@/components/matura/MaturaRules";
+import MaturaGuide from "@/components/matura/MaturaGuide";
+import ToolLinks from "@/components/ToolLinks";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
 import Footer from "@/components/Footer";
@@ -91,8 +93,9 @@ export default function MaturaPage() {
           </p>
           <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight sm:mt-3 sm:text-6xl">Matura-Rechner</h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-4 sm:text-lg">
-            Bestehst du die Matura? Trag deine Noten ein und sieh sofort, wo du stehst und was du in den offenen
-            Prüfungen noch brauchst. Nichts wird hochgeladen — alles bleibt auf deinem Gerät.
+            Bestehst du die Matura? Trag deine Noten ein, der Rechner berechnet deine Maturanoten und zeigt dir, wo du
+            stehst und was du in den offenen Prüfungen noch brauchst. Nichts wird hochgeladen, alles bleibt auf deinem
+            Gerät.
           </p>
           <p className="mt-3 max-w-xl text-sm text-ink-2">
             Geht es um die Promotion statt um die Matura?{" "}
@@ -108,6 +111,8 @@ export default function MaturaPage() {
           <MaturaRechner rules={<MaturaRules />} />
         </div>
 
+        <MaturaGuide />
+
         <DownloadCta
           source="matura"
           title="Verfolge das über zwei Jahre statt nur heute."
@@ -115,6 +120,8 @@ export default function MaturaPage() {
         />
 
         <Faq items={MATURA_FAQS} />
+
+        <ToolLinks current={MATURA_PATH} title="Weitere Rechner" />
       </main>
       <Footer />
     </>
