@@ -1,4 +1,5 @@
-import { APP_NAME, APP_ONE_LINER, APP_DESCRIPTION } from "@/lib/site";
+import Link from "next/link";
+import { APP_NAME, APP_ONE_LINER, APP_DESCRIPTION, MATURA_PATH, NOTENRECHNER_PATH, PROMOTION_PATH } from "@/lib/site";
 import StoreBadges from "./StoreBadges";
 import PhoneFrame from "./PhoneFrame";
 import Logo from "./Logo";
@@ -17,7 +18,13 @@ export default function Hero() {
           </p>
           <StoreBadges className="mt-8" />
           <p className="mt-3 text-sm text-slate-500">
-            Kostenlos für iOS und Android · Gemacht für Schweizer Schüler 🇨🇭
+            Kostenlos für iOS und Android, für Sek, Gymnasium und Berufsschule.
+          </p>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600">
+            Ohne App, direkt im Browser:{" "}
+            <Link href={NOTENRECHNER_PATH} className="font-semibold text-brand-dark hover:underline">Notenrechner</Link>,{" "}
+            <Link href={MATURA_PATH} className="font-semibold text-brand-dark hover:underline">Matura-Rechner</Link> und{" "}
+            <Link href={PROMOTION_PATH} className="font-semibold text-brand-dark hover:underline">Promotion-Rechner</Link>.
           </p>
         </div>
         {/* Width cap ties phone height to the viewport so the hero stays 100vh. */}
