@@ -1,8 +1,7 @@
-import { FAQS } from "@/lib/site";
+import Link from "next/link";
+import { FAQS, type FaqItem } from "@/lib/site";
 
-type Item = { readonly q: string; readonly a: string };
-
-export default function Faq({ items = FAQS }: { items?: readonly Item[] }) {
+export default function Faq({ items = FAQS }: { items?: readonly FaqItem[] }) {
   return (
     <section aria-labelledby="faq-heading" className="bg-slate-50">
       <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
@@ -18,7 +17,17 @@ export default function Faq({ items = FAQS }: { items?: readonly Item[] }) {
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                 </summary>
-                <p className="px-6 pb-5 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+                <p className="px-6 pb-5 text-sm leading-relaxed text-slate-600">
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      {" "}
+                      <Link href={faq.link.href} className="font-semibold text-brand-dark hover:underline">
+                        {faq.link.label}
+                      </Link>
+                    </>
+                  )}
+                </p>
               </details>
             ))}
         </div>
