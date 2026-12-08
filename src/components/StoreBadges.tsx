@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { track } from "@/lib/analytics";
+import { trackStoreClick, type StorePlace } from "@/lib/analytics";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
 
 /**
@@ -11,15 +11,15 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
  */
 export default function StoreBadges({
   className = "",
-  source,
+  place,
 }: {
   className?: string;
-  source?: "matura" | "promotion";
+  /** Where the badges sit; every click is counted per place and store. */
+  place: StorePlace;
 }) {
-  const onClick = source ? () => track(`${source}_store_click`) : undefined;
   return (
     <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${className}`}>
-      <a href={APP_STORE_URL} aria-label="School Companion im App Store laden" onClick={onClick}>
+      <a href={APP_STORE_URL} aria-label="School Companion im App Store laden" onClick={() => trackStoreClick(place, "ios")}>
         <Image
           src="/badges/app-store-badge.svg"
           alt="Laden im App Store"
@@ -28,7 +28,7 @@ export default function StoreBadges({
           className="h-[54px] w-auto"
         />
       </a>
-      <a href={PLAY_STORE_URL} aria-label="School Companion bei Google Play laden" onClick={onClick}>
+      <a href={PLAY_STORE_URL} aria-label="School Companion bei Google Play laden" onClick={() => trackStoreClick(place, "android")}>
         {/* Google's badge PNG ships with ~15% internal clear space, so it
             renders slightly taller to visually match the Apple badge. */}
         <Image

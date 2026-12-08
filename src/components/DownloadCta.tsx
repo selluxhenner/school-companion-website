@@ -8,7 +8,7 @@ export default function DownloadCta({
 }: {
   title?: string;
   text?: string;
-  source?: "matura" | "promotion";
+  source?: "matura" | "promotion" | "notenrechner";
 }) {
   return (
     <section aria-labelledby="download-heading" className="bg-brand">
@@ -17,7 +17,7 @@ export default function DownloadCta({
           {title}
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-white/90">{text}</p>
-        <StoreBadges className="mt-8 justify-center" source={source} />
+        <StoreBadges className="mt-8 justify-center" place={source ?? "download"} />
       </div>
     </section>
   );

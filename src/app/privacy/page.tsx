@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Datenschutzerklärung
           </h1>
-          <p className="mt-2 text-sm text-slate-500">Stand: 22. Oktober 2026</p>
+          <p className="mt-2 text-sm text-slate-500">Stand: 8. Dezember 2026</p>
 
           <section className="mt-8 space-y-4 leading-relaxed text-slate-700">
             <p>
@@ -298,7 +298,9 @@ export default function PrivacyPage() {
             </p>
             <p>
               Zur Verbesserung der Website zählen wir Seitenaufrufe und einige wenige
-              Ereignisse, etwa dass ein Rechner benutzt oder ein Ergebnis geteilt wurde. Dafür
+              Ereignisse, etwa dass ein Rechner benutzt, ein Ergebnis geteilt oder ein
+              Button wie «Laden im App Store» angetippt wurde, und von wo ein Besuch kommt
+              (zum Beispiel von Instagram, TikTok oder einer Suchmaschine). Dafür
               setzen wir Umami ein, eine datenschutzfreundliche Analyse-Software, die auf
               einem eigenen Server von Serviweb läuft. Sie arbeitet ohne Cookies und ohne
               Profilbildung und erfasst nie die Noten, die du eingibst.

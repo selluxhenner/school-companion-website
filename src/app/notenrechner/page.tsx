@@ -5,6 +5,7 @@ import NotenGuide from "@/components/notenrechner/NotenGuide";
 import ToolLinks from "@/components/ToolLinks";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
+import TrackedLink from "@/components/TrackedLink";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import {
@@ -80,9 +81,9 @@ export default function NotenrechnerPage() {
           <Link href="/" aria-label={`${APP_NAME} – Startseite`}>
             <Logo />
           </Link>
-          <Link href="/#download-heading" className="-m-3 p-3 text-sm font-semibold text-brand-dark hover:underline">
+          <TrackedLink href="/#download-heading" event="header_app_click" data={{ page: "notenrechner" }} className="-m-3 p-3 text-sm font-semibold text-brand-dark hover:underline">
             Zur App
-          </Link>
+          </TrackedLink>
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-5 pt-6 sm:px-6 sm:pb-12 sm:pt-14">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
@@ -103,6 +104,7 @@ export default function NotenrechnerPage() {
         <NotenGuide />
 
         <DownloadCta
+          source="notenrechner"
           title="Deine Noten das ganze Semester im Blick."
           text="In der App trägst du jede Prüfung einmal ein. Der Durchschnitt pro Fach und dein Notenziel sind dann immer aktuell. Kostenlos, kein Abo."
         />

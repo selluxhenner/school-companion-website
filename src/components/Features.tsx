@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TrackedLink from "./TrackedLink";
 import { FEATURES } from "@/lib/site";
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -64,9 +64,13 @@ export default function Features() {
               <h3 className="mt-4 text-lg font-semibold">{feature.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{feature.line}</p>
               {"href" in feature && (
-                <Link href={feature.href} className="mt-3 inline-block text-sm font-semibold text-brand-dark hover:underline">
+                <TrackedLink
+                  href={feature.href}
+                  event="feature_link_click"
+                  data={{ feature: feature.href }}
+                  className="mt-3 inline-block text-sm font-semibold text-brand-dark hover:underline">
                   {feature.cta} →
-                </Link>
+                </TrackedLink>
               )}
             </li>
           ))}

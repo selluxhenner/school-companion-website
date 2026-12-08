@@ -16,7 +16,7 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
             {APP_DESCRIPTION}
           </p>
-          <StoreBadges className="mt-8" />
+          <StoreBadges className="mt-8" place="hero" />
           <p className="mt-3 text-sm text-slate-500">
             Kostenlos für iOS und Android, für Sek, Gymnasium und Berufsschule.
           </p>
