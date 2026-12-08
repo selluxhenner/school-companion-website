@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TrackedLink from "./TrackedLink";
 import PhoneFrame from "./PhoneFrame";
 import { MATURA_PATH, PROMOTION_PATH } from "@/lib/site";
 
@@ -49,16 +49,17 @@ export default function MaturaTeaser() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link
+            <TrackedLink
               href={MATURA_PATH}
+              event="teaser_matura_click"
               className="inline-flex h-12 items-center rounded-control bg-brand px-6 text-[15px] font-semibold text-white transition hover:bg-brand-dark"
             >
               Matura-Rechner öffnen
-            </Link>
+            </TrackedLink>
             <span className="text-sm text-slate-500">Kostenlos · 30 Sekunden</span>
-            <Link href={PROMOTION_PATH} className="text-sm font-semibold text-brand-dark hover:underline">
+            <TrackedLink href={PROMOTION_PATH} event="teaser_promotion_click" className="text-sm font-semibold text-brand-dark hover:underline">
               Promotion-Rechner
-            </Link>
+            </TrackedLink>
           </div>
         </div>
         <div className="mx-auto w-full max-w-[300px] sm:max-w-[330px]">

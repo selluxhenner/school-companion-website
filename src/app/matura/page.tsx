@@ -4,6 +4,7 @@ import MaturaRechner from "@/components/matura/MaturaRechner";
 import MaturaRules from "@/components/matura/MaturaRules";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
+import TrackedLink from "@/components/TrackedLink";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import {
@@ -80,9 +81,9 @@ export default function MaturaPage() {
           <Link href="/" aria-label={`${APP_NAME} – Startseite`}>
             <Logo />
           </Link>
-          <Link href="/#download-heading" className="-m-3 p-3 text-sm font-semibold text-brand-dark hover:underline">
+          <TrackedLink href="/#download-heading" event="header_app_click" data={{ page: "matura" }} className="-m-3 p-3 text-sm font-semibold text-brand-dark hover:underline">
             Zur App
-          </Link>
+          </TrackedLink>
         </div>
         {/* Kept short on a phone, so the first grade fields are on the first screen. */}
         <div className="mx-auto max-w-6xl px-5 pb-5 pt-6 sm:px-6 sm:pb-12 sm:pt-14">

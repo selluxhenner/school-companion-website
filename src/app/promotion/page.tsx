@@ -4,6 +4,7 @@ import PromotionRechner from "@/components/promotion/PromotionRechner";
 import PromotionRules from "@/components/promotion/PromotionRules";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
+import TrackedLink from "@/components/TrackedLink";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import { APP_NAME, MATURA_PATH, PROMOTION_DESCRIPTION, PROMOTION_FAQS, PROMOTION_PATH, PROMOTION_TITLE, SITE_URL } from "@/lib/site";
@@ -72,9 +73,9 @@ export default function PromotionPage() {
           <Link href="/" aria-label={`${APP_NAME} – Startseite`}>
             <Logo />
           </Link>
-          <Link href="/#download-heading" className="text-sm font-semibold text-brand-dark hover:underline">
+          <TrackedLink href="/#download-heading" event="header_app_click" data={{ page: "promotion" }} className="text-sm font-semibold text-brand-dark hover:underline">
             Zur App
-          </Link>
+          </TrackedLink>
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-6 sm:pb-12 sm:pt-14">
           <p className="text-[11px] font-semibold uppercase tracking-[0.4px] text-ink-3">

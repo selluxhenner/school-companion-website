@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { APP_NAME, CONTACT_EMAIL, FEEDBACK_ENDPOINT } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 type Kind = "bug" | "idea";
 
@@ -111,6 +112,7 @@ export default function FeedbackForm() {
         body: JSON.stringify(payload),
       });
       if (res.status === 201) {
+        track("feedback_sent", { type: kind });
         setStatus({ state: "sent" });
         return;
       }

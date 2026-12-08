@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { APP_NAME, APP_ONE_LINER, APP_DESCRIPTION, SITE_URL } from "@/lib/site";
 import { UMAMI_DOMAINS, UMAMI_SRC, UMAMI_WEBSITE_ID } from "@/lib/umami";
+import RememberSource from "@/components/RememberSource";
 
 // The app's typeface (constants/theme.ts: Inter 400/500/600/700), self-hosted at build.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -52,6 +53,7 @@ export default function RootLayout({
     <html lang="de-CH" className={inter.variable}>
       <body>
         {children}
+        <RememberSource />
         {UMAMI_WEBSITE_ID ? (
           <Script
             src={UMAMI_SRC}
