@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PromotionRechner from "@/components/promotion/PromotionRechner";
 import PromotionRules from "@/components/promotion/PromotionRules";
+import PromotionGuide from "@/components/promotion/PromotionGuide";
+import ToolLinks from "@/components/ToolLinks";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
 import TrackedLink from "@/components/TrackedLink";
@@ -81,10 +83,10 @@ export default function PromotionPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.4px] text-ink-3">
             Gymnasium · Kanton St.Gallen · Promotionsreglement
           </p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Promotion-Rechner</h1>
+          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Promotion-Rechner fürs Gymnasium</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">
-            Wirst du promoviert? Trag deine Noten ein und sieh sofort, wie dein Saldo aussieht und was dir noch fehlt.
-            Nichts wird hochgeladen — alles bleibt auf deinem Gerät.
+            Wirst du an der Kanti promoviert? Trag deine Noten ein und sieh sofort, wie dein Saldo aussieht und was dir
+            noch fehlt. Nichts wird hochgeladen, alles bleibt auf deinem Gerät.
           </p>
           <p className="mt-3 text-sm text-ink-2">
             Geht es um die Matura statt um die Promotion?{" "}
@@ -101,6 +103,8 @@ export default function PromotionPage() {
           <PromotionRechner rules={<PromotionRules />} />
         </div>
 
+        <PromotionGuide />
+
         <DownloadCta
           title="Behalte deinen Saldo das ganze Jahr im Blick."
           text="In der App kommen die Noten direkt aus deinen Prüfungen, der Durchschnitt aktualisiert sich nach jeder Note, und du siehst früh, wenn es eng wird. Kostenlos, kein Abo."
@@ -108,6 +112,8 @@ export default function PromotionPage() {
         />
 
         <Faq items={PROMOTION_FAQS} />
+
+        <ToolLinks current={PROMOTION_PATH} title="Weitere Rechner" />
       </main>
       <Footer />
     </>

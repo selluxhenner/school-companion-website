@@ -4,6 +4,7 @@ import Screenshots from "@/components/Screenshots";
 import Features from "@/components/Features";
 import MaturaTeaser from "@/components/MaturaTeaser";
 import HowItWorks from "@/components/HowItWorks";
+import ToolLinks from "@/components/ToolLinks";
 import Faq from "@/components/Faq";
 import DownloadCta from "@/components/DownloadCta";
 import Footer from "@/components/Footer";
@@ -12,6 +13,7 @@ import {
   APP_DESCRIPTION,
   APP_STORE_URL,
   PLAY_STORE_URL,
+  SEO_DESCRIPTION,
   SEO_TITLE,
   SITE_URL,
   FAQS,
@@ -22,7 +24,18 @@ import {
 export const metadata: Metadata = {
   // Home gets the full keyword-bearing title (no template suffix).
   title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "de_CH",
+    siteName: APP_NAME,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    url: "/",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${APP_NAME} app preview` }],
+  },
+  twitter: { card: "summary_large_image", title: SEO_TITLE, description: SEO_DESCRIPTION, images: ["/og.png"] },
 };
 
 const appJsonLd = {
@@ -90,6 +103,7 @@ export default function Home() {
         <Screenshots />
         <Features />
         <MaturaTeaser />
+        <ToolLinks ground="bg-slate-50" />
         <HowItWorks />
         <Faq />
         <DownloadCta />

@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | "promotion_first_grade"
   | "promotion_share"
   | "promotion_store_click"
+  | "notenrechner_store_click"
   | "feedback_sent"
   | "teaser_matura_click"
   | "teaser_promotion_click"
@@ -22,7 +23,7 @@ export type AnalyticsEvent =
   | "header_app_click";
 
 /** Where a store badge sits. Matches the event name prefix. */
-export type StorePlace = "hero" | "download" | "matura" | "promotion";
+export type StorePlace = "hero" | "download" | "matura" | "promotion" | "notenrechner";
 
 type Umami = { track: (event: string, data?: Record<string, string>) => void };
 

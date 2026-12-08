@@ -8,7 +8,7 @@ export default function DownloadCta({
 }: {
   title?: string;
   text?: string;
-  source?: "matura" | "promotion";
+  source?: "matura" | "promotion" | "notenrechner";
 }) {
   return (
     <section aria-labelledby="download-heading" className="bg-brand">
