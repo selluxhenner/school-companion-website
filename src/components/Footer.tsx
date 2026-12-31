@@ -11,6 +11,9 @@ export default function Footer() {
         <nav aria-label="Footer">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <li>
+              <Link href="/blog/" className="hover:text-ink">Blog</Link>
+            </li>
+            <li>
               <Link href="/notenrechner/" className="hover:text-ink">
                 Notenrechner
               </Link>
