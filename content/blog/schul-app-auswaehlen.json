@@ -1,0 +1,112 @@
+{
+  "slug": "schul-app-auswaehlen",
+  "title": "Welche Schul-App passt zu dir? Ein Test für fünf Schultage",
+  "published": "2026-12-31",
+  "description": "Teste eine Schul-App vor dem Semesterstart mit einem Raumwechsel, einer verschobenen Prüfung und einer doppelt zählenden Note. Mit Vorlage zum Vergleichen.",
+  "intro": "Trag am Montag eine Mathelektion ein und ändere für genau diesen Montag das Zimmer. Öffne danach den Stundenplan für die nächste Woche. Steht dort noch das ursprüngliche Zimmer? Mit dieser kleinen Änderung findest du heraus, ob du der App auch dann vertrauen kannst, wenn der Schulalltag vom Plan abweicht.",
+  "sections": [
+    {
+      "heading": "Was soll die App für dich übernehmen?",
+      "paragraphs": [
+        "Nimm die letzte Schulwoche, in der etwas schiefging. Vielleicht standest du vor einem leeren Zimmer. Vielleicht hast du erst im Bus gemerkt, dass du für den Vokabeltest das falsche Kapitel gelernt hast. Schreib den konkreten Moment auf. Er entscheidet am Freitag darüber, welche App du behältst.",
+        "Wenn du vor allem Nachrichten der Schule lesen willst, kläre zuerst, über welchen Dienst deine Schule sie verschickt. Ein persönlicher Schulplaner kann dir beim Organisieren helfen. Eine Mitteilung über einen Unterrichtsausfall kommt dort aber nur an, wenn es dafür eine Verbindung zur Schule gibt oder du die Änderung selbst einträgst.",
+        "Für den Vergleich reichen zwei Apps und ein paar erfundene Einträge. Lass den Rest des Semesters zunächst leer. So kannst du beide Kandidaten mit denselben Aufgaben ausprobieren, ohne zweimal deinen ganzen Stundenplan abzutippen."
+      ]
+    },
+    {
+      "heading": "Montag wechselt das Zimmer",
+      "paragraphs": [
+        "Lege Mathe für jeden Montag um 8 Uhr im Zimmer B12 an. Diese Woche schreibt die Klasse einen Test im grösseren Zimmer C04. Wenn du beim Bearbeiten zwischen einem einzelnen Termin und der ganzen Serie wählen kannst, ändere nur die heutige Lektion.",
+        "Schliesse die App und öffne sie so, wie du es auf dem Weg vom Bahnhof zur Schule tun würdest. Wo musst du heute hin? Schau dann eine Woche weiter. Heute soll C04 zu sehen sein, nächsten Montag B12. Falls du die Serie dafür aufteilen musstest, halte fest, wie du das gemacht hast. Bei häufigen Raumwechseln wird dich dieser Schritt jedes Mal Zeit kosten."
+      ]
+    },
+    {
+      "heading": "Dienstag verschiebt sich die Französischprüfung",
+      "paragraphs": [
+        "Trag für Donnerstag eine Französischprüfung über Kapitel vier ein. Plane für Mittwochabend eine Wiederholung der Verben. Nun verschiebt die Lehrerin die Prüfung auf den folgenden Dienstag und nimmt Kapitel fünf dazu. Ändere Datum und Stoff in der App.",
+        "Schau zuerst auf den alten Donnerstag. Ist die Prüfung dort verschwunden? Öffne danach den neuen Dienstag und versuche, beide Kapitel zu finden. Prüfe zum Schluss den Eintrag für Mittwochabend. Eine selbst angelegte Lernaufgabe kann unabhängig vom Prüfungstermin bestehen bleiben.",
+        "Entscheide bewusst, ob du die Verben trotzdem am Mittwoch wiederholst oder den Termin verschiebst. Wer seine Lernabende einzeln plant, möchte sie vielleicht behalten. Wenn du immer am Vorabend lernst, ist es für dich wichtiger, dass du eine Erinnerung leicht mitverschieben kannst."
+      ]
+    },
+    {
+      "heading": "Mittwoch zählt eine Note doppelt",
+      "paragraphs": [
+        "Teste die Notenübersicht mit einem Beispiel aus einem einzigen Fach. Du hast eine 5,0 im Kurztest und eine 4,0 in der grossen Prüfung. Für dieses Beispiel zählt die Prüfung doppelt. Was zeigt deine App an?"
+      ],
+      "rows": [
+        [
+          "Kurztest",
+          "5,0 × 1 ergibt 5,0"
+        ],
+        [
+          "Prüfung",
+          "4,0 × 2 ergibt 8,0"
+        ],
+        [
+          "Summe",
+          "5,0 + 8,0 ergibt 13,0"
+        ],
+        [
+          "Schnitt",
+          "13,0 geteilt durch 3 ergibt rund 4,33"
+        ]
+      ]
+    },
+    {
+      "heading": "Woher kommt eine 4,5 auf dem Bildschirm?",
+      "paragraphs": [
+        "Eine 4,5 bekommst du, wenn beide Noten gleich viel zählen. Sie kann aber auch auftauchen, wenn die App den gewichteten Schnitt bereits auf eine halbe Note rundet. Öffne deshalb zuerst die beiden Einträge und suche nach den Gewichten. Schau danach, wie viele Nachkommastellen die App anzeigt und ob es eine separate Ansicht für die gerundete Note gibt.",
+        "Ändere das Gewicht der Prüfung probeweise von zwei auf eins. Bei zwei Nachkommastellen sollte der ungerundete Schnitt in der Anzeige von 4,33 auf 4,50 wechseln. Stell das Gewicht danach zurück. Wie deine Lehrperson tatsächlich gewichtet und welche Note im Zeugnis steht, klärst du für das jeweilige Fach."
+      ]
+    },
+    {
+      "heading": "Donnerstag bleiben dir zehn Minuten im Zug",
+      "paragraphs": [
+        "Stell dir vor, du hast das Französischbuch dabei und willst kurz etwas erledigen. Öffne die App und suche die nächste konkrete Aufgabe. Wenn du dort nur «Französisch lernen» siehst, ergänze im Eintrag «Die ersten zehn Verben aus Kapitel vier ohne Buch aufschreiben».",
+        "Markiere die Aufgabe nach der Übung als erledigt. Findest du jetzt noch die Prüfung und das zweite Kapitel? Für längere Vorbereitungen ist es praktisch, wenn du kleine Aufgaben abhaken kannst und der Prüfungstermin sichtbar bleibt. Falls du ohnehin mit einem Heft arbeitest, reicht dir vielleicht ein einziger Termin mit der Kapitelangabe."
+      ]
+    },
+    {
+      "heading": "Freitag entscheidest du mit deinem eigenen Beispiel",
+      "paragraphs": [
+        "Kopiere die vier Zeilen in deine Notizen. Schreib für jede App daneben, was du tatsächlich gesehen hast. «Nächster Montag auch C04» sagt dir beim Vergleich mehr als drei von fünf Sternen."
+      ],
+      "rows": [
+        [
+          "Zimmer",
+          "Heute C04, nächste Woche B12?"
+        ],
+        [
+          "Prüfung",
+          "Am neuen Dienstag beide Kapitel sichtbar und Donnerstag frei?"
+        ],
+        [
+          "Noten",
+          "Konnte ich die 4,33 nachvollziehen?"
+        ],
+        [
+          "Aufgabe",
+          "Verben erledigt, Prüfung weiterhin sichtbar?"
+        ]
+      ]
+    },
+    {
+      "heading": "Welche App bleibt?",
+      "paragraphs": [
+        "Nimm deinen Satz vom Wochenanfang wieder zur Hand. Wenn du vor dem falschen Zimmer standest, entscheide zuerst anhand der ersten Zeile. Eine App, bei der du nach jeder Änderung die folgenden Wochen kontrollieren musst, würde dir genau diese Arbeit wieder aufbürden.",
+        "Hast du dagegen einen festen Stundenplan und rechnest nach jeder Prüfung deine Noten nach, gib der dritten Zeile Vorrang. Schon mit den beiden Beispielnoten kannst du im verlinkten Notenrechner prüfen, welches Ergebnis du bei gleicher und bei doppelter Gewichtung erwarten darfst.",
+        "Wenn beide Apps deine wichtigste Aufgabe lösen, wiederhole sie am Freitag noch einmal ohne Anleitung. Welche konntest du aus dem Kopf bedienen? Trag dort die kommende Woche ein. Den Rest des Semesters kannst du ergänzen, sobald du weisst, dass der Ablauf auch mit deinen eigenen Fächern funktioniert."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Beispiel im Notenrechner nachrechnen",
+      "href": "/notenrechner/"
+    },
+    {
+      "label": "Stundenplan und Noten in School Companion ansehen",
+      "href": "/"
+    }
+  ]
+}
