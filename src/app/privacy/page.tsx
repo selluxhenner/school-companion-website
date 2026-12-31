@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Datenschutzerklärung
           </h1>
-          <p className="mt-2 text-sm text-slate-500">Stand: 8. Dezember 2026</p>
+          <p className="mt-2 text-sm text-slate-500">Stand: 31. Dezember 2026</p>
 
           <section className="mt-8 space-y-4 leading-relaxed text-slate-700">
             <p>
@@ -68,16 +68,28 @@ export default function PrivacyPage() {
 
           <Section title="2. Welche Daten wir bearbeiten">
             <p>
-              <strong>Kontodaten:</strong> Beim Erstellen eines Kontos erheben wir deine
-              E-Mail-Adresse und einen von dir gewählten Anzeigenamen. Meldest du dich über
-              Google an, erhalten wir von Google deine E-Mail-Adresse und deinen Namen
-              (Abschnitt 5).
+              <strong>Start ohne Konto:</strong> Du kannst die App ohne Anmeldung nutzen. Beim
+              Start erhält deine App eine zufällige technische Kennung. Unter ihr speichern
+              wir auf unseren Servern alles, was du einträgst, sowie die Nutzungsstatistik.
+              Name und E-Mail-Adresse brauchen wir dafür nicht.
+            </p>
+            <p>
+              <strong>Kontodaten:</strong> Sicherst du deine Daten mit einem Konto, speichern
+              wir deine E-Mail-Adresse und, falls vorhanden, deinen Namen. Je nach Anmeldung
+              erhalten wir sie von dir, von Apple oder von Google (Abschnitt 5).
             </p>
             <p>
               <strong>Inhaltsdaten:</strong> Die App speichert die Schuldaten, die du selbst
               erfasst – Stundenplan (Fächer, Zimmer, Namen von Lehrpersonen), Prüfungen,
-              Noten, Lernsessions sowie freiwillige Profilangaben wie Schule, Klasse oder
-              Schwerpunktfach.
+              Hausaufgaben, Aufgaben, Noten, Lernsessions und Notizen sowie freiwillige
+              Profilangaben wie Schule, Klasse, Klassenlehrperson oder Schwerpunktfach.
+            </p>
+            <p>
+              <strong>Stundenplan aus einem PDF:</strong> Die App liest dein PDF auf deinem
+              Gerät. Die Datei selbst wird nicht hochgeladen. Gespeichert wird nur der
+              Stundenplan, den du daraus übernimmst. Das Programm zum Lesen des PDF lädt die
+              App vom Dienst cdnjs (Cloudflare). Dabei wird deine IP-Adresse an Cloudflare
+              übermittelt, der Inhalt deines PDF nicht.
             </p>
             <p>
               <strong>Technische Daten:</strong> Beim Betrieb der App können technisch
@@ -135,29 +147,78 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="5. Anmeldung mit Google">
+          <Section title="5. Anmeldung und Konto">
             <p>
-              Als optionale Anmeldemethode bieten wir &laquo;Mit Google anmelden&raquo; an.
-              Nutzt du sie, verarbeitet Google LLC deine Anmeldedaten gemäss eigener
-              Datenschutzerklärung (
+              Ein Konto ist freiwillig. Du kannst dich mit Google, mit einem Code per E-Mail
+              und auf dem iPhone auch mit Apple anmelden. Ältere Konten mit Passwort
+              funktionieren weiterhin. Die Anmeldung läuft über Firebase Authentication von
+              Google. Dieser Dienst bearbeitet Anmeldedaten, darunter E-Mail-Adresse,
+              IP-Adresse und Angaben zum Gerät, in den USA.
+            </p>
+            <p>
+              <strong>Mit Google:</strong> Google LLC verarbeitet deine Anmeldedaten gemäss
+              eigener Datenschutzerklärung (
               <a
                 href="https://policies.google.com/privacy"
                 className="font-medium text-brand-dark underline"
               >
                 policies.google.com/privacy
               </a>
-              ). Wir erhalten dabei nur die für das Konto nötigen Angaben (E-Mail-Adresse,
-              Name); wir erhalten keinen Zugriff auf dein Google-Passwort.
+              ). Wir erhalten nur die für das Konto nötigen Angaben (E-Mail-Adresse, Name),
+              aber keinen Zugriff auf dein Google-Passwort.
+            </p>
+            <p>
+              <strong>Mit Apple:</strong> Apple verarbeitet deine Anmeldedaten gemäss eigener
+              Datenschutzerklärung (
+              <a
+                href="https://www.apple.com/legal/privacy/"
+                className="font-medium text-brand-dark underline"
+              >
+                apple.com/legal/privacy
+              </a>
+              ). Wir erhalten deine E-Mail-Adresse und bei der ersten Anmeldung deinen Namen.
+              Wählst du bei Apple &laquo;E-Mail-Adresse verbergen&raquo;, erhalten wir nur
+              eine Weiterleitungsadresse von Apple. Dein Apple-Passwort sehen wir nie.
+            </p>
+            <p>
+              <strong>Mit einem Code per E-Mail:</strong> Wir senden dir einen sechsstelligen
+              Code, der zehn Minuten gültig ist. Der Versand läuft über den Mailanbieter
+              Forward Email. Zum Schutz vor Missbrauch speichern wir den Code und deine
+              IP-Adresse nur als Prüfwert (Hash), zusammen mit der Anzahl Anfragen und deren
+              Zeitpunkt. So begrenzen wir, wie viele Codes angefordert werden können.
             </p>
           </Section>
 
           <Section title="6. Weitergabe an Dritte">
             <p>
               Wir geben deine Personendaten nicht an Dritte weiter, ausser dies ist für den
-              Betrieb der App technisch erforderlich (z.&nbsp;B. Hosting- und
-              Infrastruktur-Anbieter als Auftragsbearbeiter, die vertraglich zur
-              Vertraulichkeit und zum Datenschutz verpflichtet sind) oder wir sind gesetzlich
-              dazu verpflichtet.
+              Betrieb der App technisch erforderlich oder wir sind gesetzlich dazu verpflichtet. Für den Betrieb setzen wir diese
+              Dienste ein:
+            </p>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>
+                <strong>Google (Firebase):</strong> Anmeldung, Speicherung deiner Daten und
+                Serverfunktionen. Die Datenbank liegt in Europa, die Anmeldung läuft in den
+                USA.
+              </li>
+              <li>
+                <strong>Expo (650 Industries, Inc.):</strong> Versand von
+                Push-Mitteilungen, die wir verschicken. Expo erhält dafür das Geräte-Token
+                und den Text der Mitteilung und gibt beides an Google oder Apple weiter.
+                Erinnerungen an deine Prüfungen plant die App direkt auf deinem Gerät.
+              </li>
+              <li>
+                <strong>Forward Email:</strong> Versand der Codes per E-Mail. Der Anbieter
+                erhält dafür deine E-Mail-Adresse und den Text der E-Mail.
+              </li>
+              <li>
+                <strong>Cloudflare (cdnjs):</strong> liefert das Programm, mit dem die App
+                dein PDF liest, und sieht dabei deine IP-Adresse.
+              </li>
+            </ul>
+            <p>
+              Einige dieser Dienste können Daten auch ausserhalb der Schweiz und der EU
+              bearbeiten, insbesondere in den USA.
             </p>
           </Section>
 
@@ -234,6 +295,12 @@ export default function PrivacyPage() {
               löschen. Löschst du dein Konto, werden deine Personendaten innert 30 Tagen von
               unseren Servern entfernt, soweit keine gesetzliche Aufbewahrungspflicht
               besteht.
+            </p>
+            <p>
+              <strong>Ohne Konto:</strong> Deine Daten bleiben auf unseren Servern gespeichert,
+              auch wenn du die App löschst oder dich abmeldest. Danach können wir sie dir
+              nicht mehr zuordnen. Möchtest du sie löschen lassen, sichere sie zuerst in der
+              App mit einem Konto und beantrage dann die Löschung.
             </p>
             <p>
               <strong>Konto und alle Daten löschen:</strong> Du kannst die Löschung jederzeit
