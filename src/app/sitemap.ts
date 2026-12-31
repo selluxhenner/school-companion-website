@@ -1,3 +1,4 @@
+import { articles, articlePath } from "@/lib/blog";
 import type { MetadataRoute } from "next";
 import { MATURA_PATH, NOTENRECHNER_PATH, PROMOTION_PATH, SITE_URL } from "@/lib/site";
 
@@ -6,6 +7,8 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
+    { url: SITE_URL + "/blog/", lastModified: articles[0]?.published },
+    ...articles.map(a => ({ url: SITE_URL + articlePath(a), lastModified: a.published })),
     { url: `${SITE_URL}/`, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}${MATURA_PATH}`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}${PROMOTION_PATH}`, lastModified, changeFrequency: "monthly", priority: 0.8 },
