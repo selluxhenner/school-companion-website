@@ -47,7 +47,7 @@ export default function DeleteAccountPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Konto und Daten löschen
           </h1>
-          <p className="mt-2 text-sm text-slate-500">Stand: 22. Oktober 2026</p>
+          <p className="mt-2 text-sm text-slate-500">Stand: 1. Januar 2027</p>
 
           <section className="mt-8 space-y-4 leading-relaxed text-slate-700">
             <p>
@@ -79,7 +79,8 @@ export default function DeleteAccountPage() {
                 aus). Sende die E-Mail <strong>von der Adresse, mit der du dich in der App
                 registriert hast</strong> &ndash; so können wir sicherstellen, dass das Konto
                 wirklich dir gehört. Bei Google-Anmeldung ist das die E-Mail-Adresse deines
-                Google-Kontos.
+                Google-Kontos. Hast du bei Apple deine E-Mail-Adresse verborgen, nenne uns
+                die Weiterleitungsadresse, die Apple für {APP_NAME} erstellt hat.
               </li>
               <li>
                 <strong>Bestätigung.</strong> Wir bestätigen dir den Eingang. Wenn wir
@@ -95,18 +96,24 @@ export default function DeleteAccountPage() {
               Eltern oder Erziehungsberechtigte schreiben bitte ebenfalls und nennen die
               E-Mail-Adresse, mit der das Konto des Kindes registriert ist.
             </p>
+            <p>
+              <strong>Du nutzt die App ohne Konto?</strong> Dann kennen wir keine Adresse von
+              dir und können deine Daten nicht zuordnen. Sichere sie zuerst in der App mit
+              einem Konto und beantrage danach die Löschung. Hast du die App schon gelöscht
+              oder dich abgemeldet, ist das nicht mehr möglich.
+            </p>
           </Section>
 
           <Section title="Was gelöscht wird">
             <ul className="list-disc space-y-2 pl-6">
-              <li>dein Konto und der Zugang zur App (Anmeldung per E-Mail oder Google);</li>
+              <li>dein Konto und der Zugang zur App (Anmeldung per E-Mail, Google oder Apple);</li>
               <li>
                 dein Profil: Name, Schule, Klasse, Schwerpunktfach und weitere freiwillige
                 Angaben;
               </li>
               <li>
                 alle Inhalte, die du erfasst hast: Stundenpläne, Prüfungen, Hausaufgaben,
-                Noten, Lernsessions, Freunde und Einstellungen;
+                Aufgaben, Noten, Lernsessions, Freunde und Einstellungen;
               </li>
               <li>deine Geräte-Token für Push-Benachrichtigungen;</li>
               <li>
