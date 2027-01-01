@@ -1,0 +1,97 @@
+name: Blog on schoolcompanion.ch
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['content/blog/**', '.github/workflows/blog.yml', 'scripts/*pull-blog.py']
+  push:
+    branches: [main]
+    paths: ['content/blog/**', '.github/workflows/blog.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: python3 scripts/test-pull-blog.py
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify && node_modules/.bin/tsx scripts/verify-school-scores.ts
+      - run: npm run build
+      - run: node_modules/.bin/tsc --noEmit && node scripts/verify-blog.mjs
+      - name: Check static routes
+        run: |
+          for page in blog notenrechner zeugnisrechner notenschluessel pluspunkterechner matura promotion ig privacy delete-account; do
+            test -s "out/$page/index.html"
+          done
+          test -z "$(find out -type l -print -quit)"
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: website
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency: schoolcompanion-live
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Require a merged PR or manual dispatch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.base.ref == "main" and .merged_at != null) | .number' | grep -E '^[0-9]+$'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: website
+          path: site
+      - name: Publish only static files to the delivery branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: site
+        run: |
+          git init -q -b static-live
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --no-tags --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          if git ls-remote --exit-code origin refs/heads/static-live; then
+            git fetch --no-tags --depth=1 origin static-live
+            git update-ref HEAD "$(git rev-parse FETCH_HEAD)"
+            git read-tree HEAD
+          fi
+          echo "$GITHUB_SHA" > deployment.txt
+          git add -f -A .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit --allow-empty -m "Publish $GITHUB_SHA"
+          git push origin HEAD:refs/heads/static-live
+      - name: Confirm activation on schoolcompanion.ch
+        run: |
+          for i in {1..36}; do
+            if [ "$(curl -fsS --max-time 5 "https://schoolcompanion.ch/deployment.txt?run=$GITHUB_RUN_ID-$i")" = "$GITHUB_SHA" ]; then
+              for page in blog/ blog/*/; do
+                curl -fsS --max-time 12 --compressed "https://schoolcompanion.ch/$page" | cmp - "$page/index.html"
+              done
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+        working-directory: site
