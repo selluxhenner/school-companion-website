@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Datenschutzerklärung
           </h1>
-          <p className="mt-2 text-sm text-slate-500">Stand: 31. Dezember 2026</p>
+          <p className="mt-2 text-sm text-slate-500">Stand: 1. Januar 2027</p>
 
           <section className="mt-8 space-y-4 leading-relaxed text-slate-700">
             <p>
