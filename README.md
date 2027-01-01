@@ -79,3 +79,27 @@ for the one-line rollback).
 
 After deploying, verify SEO output: `curl https://<your-domain>/` should show the H1,
 meta description, canonical link, and JSON-LD in the raw HTML.
+
+## Blog deployment
+
+Merging a PR to main that changes content/blog/ or the blog workflow runs
+.github/workflows/blog.yml. PR builds cannot publish. The main build tests all
+calculators, the blog and the Linux receiver. A separate job pushes only the static
+export to static-live. This is a full main build, including any earlier merged changes.
+No SSH credentials are stored in Actions. The live server polls once per minute,
+checks main, refuses missing routes, then exchanges the folders atomically.
+A failed HTTP comparison swaps the old site back. GitHub checks deployment.txt
+and each public article. See Actions → Blog on schoolcompanion.ch for the result.
+To retry the current main after fixing a failure, use Run workflow on main.
+The manual Mac deployment above bypasses this protection.
+
+The receiver runs as the existing website owner on hetzner. Install reviewed
+receiver updates separately. Never run files from static-live on the server.
+
+```sh
+ssh hetzner 'tail -20 ~/.local/share/sc-blog/deploy.log'
+# Roll back to the last release and pause automatic delivery
+ssh hetzner 'python3 ~/.local/share/sc-blog/pull-blog.py rollback'
+# Resume after correcting main and triggering a fresh build
+ssh hetzner 'unlink ~/.local/share/sc-blog/paused'
+```
