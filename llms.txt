@@ -1,0 +1,36 @@
+# School Companion
+
+> School Companion ist eine kostenlose Schulplaner-App für iOS und Android, entwickelt für Schweizer Schülerinnen und Schüler. Sie vereint Stundenplan, Prüfungen und Noten in einer App – ergänzt durch Pomodoro-Timer und smarte Lernsessions. Kein Abo, keine versteckten Kosten.
+
+School Companion is a free school planner app for iOS and Android, built for students in Switzerland. It combines timetable, exams, and grades in one app — plus a Pomodoro timer and smart study sessions. Free, no subscription.
+
+## Funktionen
+
+- Stundenplan: farbcodierte Tages-, Wochen- und Monatsansicht mit Lehrpersonen, Zimmern und Pausen
+- Prüfungen: Übersicht mit Countdown und Erinnerungen
+- Stundenplan-Import: PDF aus Untis importieren; Widget mit aktueller und nächster Lektion (Android)
+- Noten: pro Fach mit Gewichtung, Durchschnitte, Notenziele und integrierter Matura-Rechner
+- Matura-Rechner (Web, kostenlos, ohne Login): https://schoolcompanion.ch/matura/ — Bestehensnormen des Kantons St.Gallen (Saldo, höchstens vier Noten unter 4), Prognose, benötigte Noten für die offenen Prüfungen, Ziel (Bestehen oder Mindestschnitt) und drei Szenarien (Minimum, Realistisch, Sehr gut)
+- Notenrechner (Web, kostenlos, ohne Login): https://schoolcompanion.ch/notenrechner/ — Notendurchschnitt mit Gewichtung auf der Schweizer Skala 1 bis 6, auf halbe Noten gerundete Zeugnisnote, benötigte Note für einen Zielschnitt, Punkte in Note umrechnen (lineare Formel Punkte / Maximum × 5 + 1)
+- Promotion-Rechner (Web, kostenlos, ohne Login): https://schoolcompanion.ch/promotion/ — Promotionsreglement des Gymnasiums Kanton St.Gallen (Saldo: doppelte Abweichungen unter 4 gegen Abweichungen über 4), bisheriges und neues Reglement, Zeitpunkte, Folgen und welche Noten noch fehlen
+- Fokus: Pomodoro-Timer und smarte Lernsessions
+- Lerngruppen und Freundescode: in Arbeit, derzeit vorübergehend nicht verfügbar
+- Sync: Account hält alle Geräte aktuell, funktioniert auch offline
+
+## Links
+
+- [Website](https://schoolcompanion.ch/)
+- [Notenrechner](https://schoolcompanion.ch/notenrechner/)
+- [Matura-Rechner](https://schoolcompanion.ch/matura/)
+- [Promotion-Rechner](https://schoolcompanion.ch/promotion/)
+- [App Store (iOS)](https://apps.apple.com/ch/app/school-companion-production/id6760979206)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=app.school_companion)
+- [Hilfe & Support](https://schoolcompanion.ch/support/)
+- [Feedback & Fehler melden](https://schoolcompanion.ch/feedback/)
+- [Datenschutzerklärung](https://schoolcompanion.ch/privacy/)
+- [Konto und Daten löschen](https://schoolcompanion.ch/delete-account/)
+- [Nutzungsbedingungen](https://schoolcompanion.ch/terms/)
+
+## Kontakt
+
+- E-Mail: info@serviweb.ch
