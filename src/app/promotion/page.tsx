@@ -113,7 +113,7 @@ export default function PromotionPage() {
 
         <Faq items={PROMOTION_FAQS} />
 
-        <ToolLinks current={PROMOTION_PATH} title="Weitere Rechner" />
+        <ToolLinks current={PROMOTION_PATH} title="Weitere Tools für die Schule" />
       </main>
       <Footer />
     </>

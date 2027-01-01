@@ -122,7 +122,7 @@ export default function MaturaPage() {
 
         <Faq items={MATURA_FAQS} />
 
-        <ToolLinks current={MATURA_PATH} title="Weitere Rechner" />
+        <ToolLinks current={MATURA_PATH} title="Weitere Tools für die Schule" />
       </main>
       <Footer />
     </>

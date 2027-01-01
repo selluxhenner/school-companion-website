@@ -15,6 +15,7 @@ import {
   NOTENRECHNER_PATH,
   NOTENRECHNER_TITLE,
   SITE_URL,
+  ZEUGNIS_PATH,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 const appJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Notenrechner",
+  name: "Notenrechner Schweiz",
   alternateName: "Notendurchschnitt-Rechner Schweiz",
   description: NOTENRECHNER_DESCRIPTION,
   url: `${SITE_URL}${NOTENRECHNER_PATH}`,
@@ -81,23 +82,27 @@ export default function NotenrechnerPage() {
           <Link href="/" aria-label={`${APP_NAME} – Startseite`}>
             <Logo />
           </Link>
-          <TrackedLink href="/#download-heading" event="header_app_click" data={{ page: "notenrechner" }} className="-m-3 p-3 text-sm font-semibold text-brand-dark hover:underline">
+          <TrackedLink href="/#download-heading" event="header_app_click" data={{ page: "notenrechner" }} className="-m-3 p-3 text-sm font-semibold text-brand-600 hover:underline">
             Zur App
           </TrackedLink>
         </div>
-        <div className="mx-auto max-w-6xl px-5 pb-5 pt-6 sm:px-6 sm:pb-12 sm:pt-14">
+        <div className="mx-auto max-w-6xl px-5 pb-3 pt-5 sm:px-6 sm:pb-6 sm:pt-9">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            Notenrechner: Notendurchschnitt berechnen
+            Notenrechner Schweiz
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-4 sm:text-lg">
-            Für die Schweizer Notenskala von 1 bis 6. Trag deine Noten mit Gewichtung ein und sieh deinen Durchschnitt,
-            die gerundete Zeugnisnote und welche Note du an der nächsten Prüfung brauchst. Nichts wird hochgeladen.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:mt-4 sm:text-lg">
+            Berechne deinen Notendurchschnitt mit Gewichtung für Primarschule, Sek, Berufsschule oder Kanti. Gratis ohne Anmeldung.
           </p>
+          <nav aria-label="Direkt zur Berechnung" className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold text-brand-600 underline underline-offset-4">
+            <a className="py-2 hover:text-ink" href="#punkte">Punkte in Note umrechnen</a>
+            <a className="py-2 hover:text-ink" href="#ziel">Zielnote berechnen</a>
+            <Link className="py-2 hover:text-ink" href={ZEUGNIS_PATH}>Fächer und Module</Link>
+          </nav>
         </div>
       </header>
 
       <main className="bg-ground">
-        <div className="mx-auto max-w-6xl px-4 pb-6 pt-4 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-6xl px-4 pb-6 pt-4 sm:px-6 sm:py-7">
           <NotenRechner />
         </div>
 
@@ -111,7 +116,7 @@ export default function NotenrechnerPage() {
 
         <Faq items={NOTENRECHNER_FAQS} />
 
-        <ToolLinks current={NOTENRECHNER_PATH} title="Weitere Rechner" />
+        <ToolLinks current={NOTENRECHNER_PATH} title="Weitere Tools für die Schule" />
       </main>
       <Footer />
     </>

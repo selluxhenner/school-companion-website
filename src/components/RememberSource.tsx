@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { googleJourney } from "@/lib/googleJourney";
 import { visitSource } from "@/lib/analytics";
 
 /**
@@ -10,6 +11,7 @@ import { visitSource } from "@/lib/analytics";
 export default function RememberSource() {
   useEffect(() => {
     visitSource();
+    try { googleJourney("entry"); } catch { /* Optional analytics */ }
   }, []);
   return null;
 }

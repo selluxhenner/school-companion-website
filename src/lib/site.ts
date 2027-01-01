@@ -20,7 +20,7 @@ export const SEO_TITLE = "Schulplaner-App Schweiz: Stundenplan & Noten | School 
 
 // Home meta description (~155 chars): what the app gives, in the words people search.
 export const SEO_DESCRIPTION =
-  "Kostenlose Schulplaner-App für die Schweiz: Stundenplan, Prüfungen, Noten mit Durchschnitt, Matura-Rechner und Pomodoro-Timer. Für iOS und Android, ohne Abo.";
+  "Schulplaner für Sek, Berufsschule und Kanti. Organisiere Prüfungen und Stundenplan in der App oder berechne Noten und Zeugnisschnitt gratis im Browser.";
 
 // TODO: APP_DESCRIPTION — 2–3 sentence paragraph of what the app does.
 export const APP_DESCRIPTION =
@@ -45,6 +45,7 @@ export const FEEDBACK_ENDPOINT = "https://admin.schoolcompanion.ch/api/feedback"
  * TODO: FEATURES — adjust titles/lines to match your store listing.
  * Icons are keys resolved in src/components/Features.tsx.
  */
+
 export const FEATURES = [
   {
     icon: "calendar",
@@ -164,10 +165,10 @@ export const SCREENSHOTS = [
  */
 export const MATURA_PATH = "/matura/";
 
-export const MATURA_TITLE = "Matura-Rechner: Maturanote berechnen";
+export const MATURA_TITLE = "Matura-Rechner St. Gallen für die Kanti Wil";
 
 export const MATURA_DESCRIPTION =
-  "Maturanote berechnen und sehen, ob du die Matura bestehst: Saldo, Noten unter 4 und was du an den Prüfungen noch brauchst. Gratis, mit Regeln und Beispiel.";
+  "Berechne deine Maturanoten nach den St. Galler Regeln. Sieh, welche Prüfungsnoten du an der Kanti Wil noch brauchst. Gratis und ohne Anmeldung.";
 
 export const MATURA_FAQS: readonly FaqItem[] = [
   {
@@ -204,7 +205,7 @@ export const MATURA_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Wo werden meine Noten gespeichert?",
-    a: "Nur in deinem Browser. Nichts wird an einen Server geschickt. Löschst du die Website-Daten oder tippst auf Zurücksetzen, sind sie weg.",
+    a: "Der Rechner verarbeitet deine Noten lokal im Browser. Er übermittelt die Noten nicht und speichert sie beim Neuladen nicht dauerhaft. Löschst du die Website-Daten oder tippst auf Zurücksetzen, sind sie weg.",
   },
 ];
 
@@ -215,10 +216,10 @@ export const MATURA_FAQS: readonly FaqItem[] = [
  */
 export const PROMOTION_PATH = "/promotion/";
 
-export const PROMOTION_TITLE = "Promotion am Gymnasium: Rechner und Regeln";
+export const PROMOTION_TITLE = "Promotionsrechner fürs Gymnasium St. Gallen";
 
 export const PROMOTION_DESCRIPTION =
-  "Wirst du am Gymnasium promoviert? Noten eintragen, Saldo sehen und erfahren, was dir fehlt. Mit den Regeln von St.Gallen, Zürich, Bern, Aargau und Luzern.";
+  "Reichen deine Pluspunkte für die Promotion? Berechne deinen Saldo nach den St. Galler Regeln. Vergleiche die Bedingungen in Zürich, Bern, Aargau und Luzern.";
 
 export const PROMOTION_FAQS: readonly FaqItem[] = [
   {
@@ -263,12 +264,15 @@ export const PROMOTION_FAQS: readonly FaqItem[] = [
  * /notenrechner/ — weighted average on the Swiss 1–6 scale, the grade still needed, and
  * points to grade. Main keyword: "Notenrechner Schweiz" / "Notendurchschnitt berechnen".
  */
+export const SCALE_PATH = "/notenschluessel/";
+export const PLUS_PATH = "/pluspunkterechner/";
+export const ZEUGNIS_PATH = "/zeugnisrechner/";
 export const NOTENRECHNER_PATH = "/notenrechner/";
 
-export const NOTENRECHNER_TITLE = "Notenrechner Schweiz mit Gewichtung";
+export const NOTENRECHNER_TITLE = "Notenrechner Schweiz mit Gewichtung und Punkten";
 
 export const NOTENRECHNER_DESCRIPTION =
-  "Notendurchschnitt berechnen auf der Schweizer Skala 1 bis 6: mit Gewichtung, gerundeter Zeugnisnote, «Welche Note brauche ich?» und Punkte in Note umrechnen.";
+  "Berechne deinen Notendurchschnitt, die nächste nötige Note und deine Prüfungsnote aus Punkten. Mit Gewichtung und wählbarer Rundung, gratis ohne Anmeldung.";
 
 export const NOTENRECHNER_FAQS: readonly FaqItem[] = [
   {
@@ -281,7 +285,11 @@ export const NOTENRECHNER_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Wie rechnet man Punkte in eine Note um in der Schweiz?",
-    a: "Die verbreitetste Formel lautet: Note = erreichte Punkte / maximale Punkte × 5 + 1. Mit 36 von 48 Punkten ergibt das 36 / 48 × 5 + 1 = 4.75. Die 4 liegt dabei genau bei 60 Prozent der Punkte. Eine schweizweite Vorschrift ist das nicht: Deine Lehrperson legt die Skala fest, manche setzen die 4 bei einem anderen Prozentsatz.",
+    a: "Eine lineare Formel ist Note = erreichte Punkte / maximale Punkte × 5 + 1. Mit 36 von 48 Punkten ergibt das 36 / 48 × 5 + 1 = 4.75. Die 4 liegt dabei genau bei 60 Prozent der Punkte. Eine schweizweite Vorschrift ist das nicht: Deine Lehrperson legt die Skala fest, manche setzen die 4 bei einem anderen Prozentsatz.",
+  },
+  {
+    q: "Wie viele Punkte brauche ich für eine 4 bei 50 Punkten?",
+    a: "Auf der linearen Skala von 1 bis 6 ergeben 30 von 50 Punkten genau eine 4. Rundet deine Lehrperson auf halbe Noten und bei einem Viertel auf, reichen 27.5 Punkte für die gerundete 4. Bei ganzen Punkten brauchst du dann mindestens 28.",
   },
   {
     q: "Wie wird der Notendurchschnitt im Zeugnis gerundet?",
@@ -293,6 +301,6 @@ export const NOTENRECHNER_FAQS: readonly FaqItem[] = [
   },
   {
     q: "Werden meine Noten im Notenrechner gespeichert?",
-    a: "Nur in deinem Browser. Nichts wird an einen Server geschickt. Wer seine Noten über das ganze Semester festhalten will, kann sie in der School Companion App erfassen: pro Fach, mit Gewichtung, und den Durchschnitt rechnet die App selbst.",
+    a: "Der Rechner verarbeitet deine Noten lokal im Browser. Er übermittelt die Noten nicht und speichert sie beim Neuladen nicht dauerhaft. Wer seine Noten über das ganze Semester festhalten will, kann sie in der School Companion App erfassen: pro Fach, mit Gewichtung, und den Durchschnitt rechnet die App selbst.",
   },
 ];

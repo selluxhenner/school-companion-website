@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Ext, Guide, List, P, Part, Sources, Table } from "@/components/guide/Guide";
-import { MATURA_PATH, NOTENRECHNER_PATH } from "@/lib/site";
+import { PLUS_PATH, MATURA_PATH, NOTENRECHNER_PATH } from "@/lib/site";
 
 const SG_OLD =
   "https://www.sg.ch/bildung-sport/mittelschule/information-fuer-lehrpersonen-und-kommissionen/handbuch-mittelschulen/3-2-promotion.html";
@@ -34,6 +34,11 @@ export default function PromotionGuide() {
   return (
     <Guide id="guide-heading" title="So funktioniert die Promotion am Gymnasium">
       <Part title="Die Saldo-Regel">
+        <P>
+          Wenn du deine Fächer selbst wählen möchtest, kannst du im{" "}
+          <Link href={PLUS_PATH} className="font-semibold text-brand-600 underline">Pluspunkterechner</Link>{" "}
+          den einfachen mit dem doppelten Abzug vergleichen.
+        </P>
         <P>
           Am Ende eines Semesters oder Schuljahrs entscheidet die Promotionskonferenz, ob du in die nächste Klasse
           kommst. Im Kanton St.Gallen zählt dafür eine Regel: Die doppelte Summe der Abweichungen unter 4 darf nicht

@@ -1,5 +1,9 @@
 "use client";
+// slop-ok: em-dash - Bestehende Ergebnisfelder markieren fehlende Noten mit einem Strich.
+// slop-ok: dots - Der bestehende Saldo trennt unabhängige Messwerte in einer Zeile.
+// slop-ok: eyebrow - Die Beschriftungen gliedern Eingabegruppen im bestehenden Rechner.
 
+import { parseGrade } from "@/lib/matura/engine";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { evaluate, plan, type Grades, type Plan, type Result, type Row } from "@/lib/promotion/engine";
@@ -64,7 +68,7 @@ export default function PromotionRechner({ rules }: { rules?: ReactNode }) {
   // Once per page load, the first time a grade is typed — the "did anyone use it" number.
   const firstGrade = useRef(false);
   const setGrade = (key: string, value: string) => {
-    if (!firstGrade.current && value.trim()) {
+    if (!firstGrade.current && parseGrade(value) !== null) {
       firstGrade.current = true;
       track("promotion_first_grade", { ruleset, moment: moment.id });
     }
