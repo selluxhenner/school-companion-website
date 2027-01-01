@@ -1,3 +1,4 @@
+import { googleJourney } from "./googleJourney";
 /**
  * Umami custom events (self-hosted at umami.serviweb.ch, cookieless).
  * The admin dashboard (school-companion-dashboard, Website workspace) reads them by name;
@@ -15,6 +16,13 @@ export type AnalyticsEvent =
   | "promotion_first_grade"
   | "promotion_share"
   | "promotion_store_click"
+  | "zeugnis_store_click"
+  | "notenschluessel_store_click"
+  | "pluspunkterechner_store_click"
+  | "notenschluessel_first_result"
+  | "pluspunkterechner_first_result"
+  | "zeugnis_first_result"
+  | "notenrechner_first_result"
   | "notenrechner_store_click"
   | "feedback_sent"
   | "teaser_matura_click"
@@ -23,7 +31,7 @@ export type AnalyticsEvent =
   | "header_app_click";
 
 /** Where a store badge sits. Matches the event name prefix. */
-export type StorePlace = "hero" | "download" | "matura" | "promotion" | "notenrechner";
+export type StorePlace = "hero" | "download" | "matura" | "promotion" | "notenrechner" | "zeugnis" | "notenschluessel" | "pluspunkterechner";
 
 type Umami = { track: (event: string, data?: Record<string, string>) => void };
 
@@ -80,6 +88,8 @@ export function visitSource(): string {
 
 export function track(event: AnalyticsEvent, data?: Record<string, string>): void {
   try {
+    if (event.endsWith("_first_grade") || event.endsWith("_first_result")) googleJourney("use");
+    if (event.endsWith("_store_click") && (data?.store === "ios" || data?.store === "android")) googleJourney(data.store);
     (window as Window & { umami?: Umami }).umami?.track(event, { ...data, src: visitSource() });
   } catch {
     // analytics must never break the page

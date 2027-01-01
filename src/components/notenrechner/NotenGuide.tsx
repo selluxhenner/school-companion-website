@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Ext, Formula, Guide, List, P, Part, Sources } from "@/components/guide/Guide";
-import { MATURA_PATH, PROMOTION_PATH } from "@/lib/site";
+import { Ext, Formula, Guide, List, P, Part, Sources, Table } from "@/components/guide/Guide";
+import { SCALE_PATH, MATURA_PATH, PROMOTION_PATH } from "@/lib/site";
 
 const SG_MSV = "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/215.11";
 const ZH = "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-413_251_1-1998_03_10-2011_08_22-117.html";
@@ -53,6 +53,31 @@ export default function NotenGuide() {
         </P>
       </Part>
 
+      <Part title="Wie viele Punkte brauche ich für eine 4?">
+        <P>
+          Bei einer Prüfung mit 50 Punkten ergibt jeder Punkt eine Zehntelnote mehr.
+          Die Tabelle zeigt, wie die Rundung bei der linearen Skala den Unterschied machen kann.
+          Genau in der Mitte runden wir auf.
+        </P>
+        <Table
+          head={["Von 50 Punkten", "Ungerundet", "Auf halbe Noten"]}
+          numeric={[0, 1, 2]}
+          rows={[27, 27.5, 28, 30, 35, 40, 45, 50].map((points) => {
+            const grade = 1 + points / 10;
+            return [points, grade.toFixed(2), (Math.round(grade * 2) / 2).toFixed(1)];
+          })}
+        />
+        <P>
+          Bei 27.5 Punkten erreichst du genau 3.75. Zählt deine Lehrperson nur ganze Punkte,
+          brauchst du für die gerundete 4 mindestens 28. Mit einem anderen Maximum kannst du die Grenze
+          im <a className="font-semibold text-brand-600 underline" href="#punkte">Punkterechner</a> bestimmen.
+        </P>
+      </Part>
+
+      <P>
+        Alle Punktebereiche für deine Prüfung findest du im{" "}
+        <Link href={SCALE_PATH} className="font-semibold text-brand-600 underline">Notenschlüssel zum Ausdrucken</Link>.
+      </P>
       <Part title="Wie die Zeugnisnote gerundet wird">
         <P>
           Im Zeugnis stehen in der Regel ganze und halbe Noten, bei einzelnen Prüfungen oft auch Zehntel. Liegt ein
@@ -73,13 +98,12 @@ export default function NotenGuide() {
 
       <Part title="Matura und Promotion rechnen anders">
         <P>
-          Für die Matura und die Promotion am Gymnasium zählt nicht der Durchschnitt, sondern der Abstand jeder Note
-          zur 4, nach unten doppelt. Dafür gibt es eigene Rechner: den{" "}
-          <Link href={MATURA_PATH} className="font-semibold text-brand-dark hover:underline">
+          Bei der Promotion am St. Galler Gymnasium zählt der Notensaldo. Eine 3.5 kostet einen ganzen Punkt, eine 4.5 gleicht einen halben Punkt aus. Für die jeweiligen Regeln gibt es den{" "}
+          <Link href={MATURA_PATH} className="font-semibold text-brand-600 hover:underline">
             Matura-Rechner
           </Link>{" "}
           und den{" "}
-          <Link href={PROMOTION_PATH} className="font-semibold text-brand-dark hover:underline">
+          <Link href={PROMOTION_PATH} className="font-semibold text-brand-600 hover:underline">
             Promotion-Rechner
           </Link>
           .

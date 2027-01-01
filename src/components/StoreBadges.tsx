@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { trackStoreClick, type StorePlace } from "@/lib/analytics";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
+import { useEffect, useState } from "react";
+import { currentLinks, storeLinks } from "@/lib/storeCampaign";
 
 /**
  * Official store badges. Per branding guidelines they keep their original
@@ -17,9 +18,22 @@ export default function StoreBadges({
   /** Where the badges sit; every click is counted per place and store. */
   place: StorePlace;
 }) {
+  const [links, setLinks] = useState(() => storeLinks(place));
+  useEffect(() => {
+    const refresh = () => setLinks(currentLinks(place));
+    refresh();
+    window.addEventListener("pageshow", refresh);
+    return () => window.removeEventListener("pageshow", refresh);
+  }, [place]);
+
+  function select(link: HTMLAnchorElement, store: "ios" | "android") {
+    link.href = currentLinks(place)[store];
+    trackStoreClick(place, store);
+  }
+
   return (
     <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 ${className}`}>
-      <a href={APP_STORE_URL} aria-label="School Companion im App Store laden" onClick={() => trackStoreClick(place, "ios")}>
+      <a href={links.ios} aria-label="School Companion im App Store laden" onClick={(event) => select(event.currentTarget, "ios")}>
         <Image
           src="/badges/app-store-badge.svg"
           alt="Laden im App Store"
@@ -28,7 +42,7 @@ export default function StoreBadges({
           className="h-[54px] w-auto"
         />
       </a>
-      <a href={PLAY_STORE_URL} aria-label="School Companion bei Google Play laden" onClick={() => trackStoreClick(place, "android")}>
+      <a href={links.android} aria-label="School Companion bei Google Play laden" onClick={(event) => select(event.currentTarget, "android")}>
         {/* Google's badge PNG ships with ~15% internal clear space, so it
             renders slightly taller to visually match the Apple badge. */}
         <Image

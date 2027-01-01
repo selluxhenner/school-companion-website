@@ -1,4 +1,5 @@
 "use client";
+// slop-ok: em-dash - Bestehende Ergebnisfelder markieren fehlende Noten mit einem Strich.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { evaluate, parseGrade, type GradeEntry, type Grades, type Result, type Row } from "@/lib/matura/engine";
@@ -120,7 +121,7 @@ export default function MaturaRechner({ rules }: { rules?: ReactNode }) {
   // Once per page load, the first time a grade is typed — the "did anyone use it" number.
   const firstGrade = useRef(false);
   const setGrade = (id: string, part: keyof GradeEntry, value: string) => {
-    if (!firstGrade.current && value.trim()) {
+    if (!firstGrade.current && parseGrade(value) !== null) {
       firstGrade.current = true;
       track("matura_first_grade");
     }

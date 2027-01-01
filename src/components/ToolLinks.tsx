@@ -1,11 +1,26 @@
 import Link from "next/link";
-import { MATURA_PATH, NOTENRECHNER_PATH, PROMOTION_PATH } from "@/lib/site";
+import { SCALE_PATH, PLUS_PATH, MATURA_PATH, NOTENRECHNER_PATH, PROMOTION_PATH, ZEUGNIS_PATH } from "@/lib/site";
 
 const TOOLS = [
   {
     href: NOTENRECHNER_PATH,
-    name: "Notenrechner",
-    line: "Notendurchschnitt mit Gewichtung, gerundete Zeugnisnote, die Note für dein Ziel und Punkte in Noten.",
+    name: "Notenrechner Schweiz",
+    line: "Berechne deinen Notendurchschnitt mit Gewichtung oder rechne Prüfungspunkte in eine Note um.",
+  },
+  {
+    href: ZEUGNIS_PATH,
+    name: "Zeugnisrechner",
+    line: "Berechne den Schnitt deiner Schulfächer oder gewichte Module der Berufsschule in Prozent.",
+  },
+  {
+    href: SCALE_PATH,
+    name: "Notenschlüssel",
+    line: "Erstelle eine Notentabelle für deine Prüfung und drucke sie mit der passenden Rundung aus.",
+  },
+  {
+    href: PLUS_PATH,
+    name: "Pluspunkterechner",
+    line: "Vergleiche Pluspunkte und Minuspunkte und sieh, welche Note deinen Saldo ausgleicht.",
   },
   {
     href: MATURA_PATH,
@@ -19,13 +34,9 @@ const TOOLS = [
   },
 ] as const;
 
-/**
- * The three free browser calculators as a plain list with rule lines. On a calculator page
- * the current one is left out.
- */
 export default function ToolLinks({
   current,
-  title = "Kostenlose Rechner im Browser",
+  title = "Kostenlose Tools für die Schule",
   ground = "bg-white",
 }: {
   current?: string;
@@ -41,13 +52,13 @@ export default function ToolLinks({
           {title}
         </h2>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
-          Ohne App und ohne Login. Deine Noten bleiben auf deinem Gerät.
+          Ohne App und ohne Login. Deine Eingaben bleiben auf deinem Gerät.
         </p>
         <ul className="mt-8 border-t border-line">
           {tools.map((t) => (
             <li key={t.href} className="border-b border-line">
               <Link href={t.href} className="group grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                <span className="text-lg font-semibold text-brand-dark group-hover:underline">{t.name}</span>
+                <span className="text-lg font-semibold text-brand-600 group-hover:underline">{t.name}</span>
                 <span className="leading-relaxed text-slate-600">{t.line}</span>
               </Link>
             </li>
